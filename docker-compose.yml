@@ -1,0 +1,39 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=CardGame@123!
+    ports:
+      - "1433:1433"
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: ./CardGame.API
+      dockerfile: Dockerfile
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=CardGameDb;User Id=sa;Password=CardGame@123!;TrustServerCertificate=true;
+      - Redis__ConnectionString=redis:6379
+      - Jwt__Key=CardGame_SuperSecretKey_2024_ProductionReady_32Chars!
+      - Jwt__Issuer=CardGameAPI
+      - Jwt__Audience=CardGameClient
+      - Cors__AllowedOrigins__0=http://localhost:4200
+    depends_on:
+      - sqlserver
+      - redis
+    ports:
+      - "5000:80"
+
+  frontend:
+    build:
+      context: ./card-game-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
