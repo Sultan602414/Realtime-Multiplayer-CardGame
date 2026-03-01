@@ -7,7 +7,7 @@ import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class SignalRService {
-    private hubConnection!: signalR.HubConnection;
+    public hubConnection!: signalR.HubConnection;
 
     // Connection state
     isConnected$ = new BehaviorSubject<boolean>(false);
@@ -17,7 +17,11 @@ export class SignalRService {
     roomJoined$ = new Subject<Room>();
     playerJoined$ = new Subject<{ userId: number; username: string; room: Room }>();
     playerLeft$ = new Subject<{ userId: number; username: string }>();
+    playerLeftGame$ = new Subject<any>();
     playerDisconnected$ = new Subject<{ userId: number; username: string }>();
+    playerReady$ = new Subject<{ userId: number; username: string }>();
+    playerNotReady$ = new Subject<{ userId: number; username: string }>();
+    roomsUpdated$ = new Subject<void>();
 
     // Game events
     gameStarted$ = new Subject<GameState>();
@@ -25,12 +29,19 @@ export class SignalRService {
     handUpdated$ = new Subject<string[]>();
     gameOver$ = new Subject<{ winnerUserId: number; winnerUsername: string }>();
 
+    // Chat
+    chatMessage$ = new Subject<{ userId: number; username: string; message: string; timestamp: string }>();
+
     // Errors
     error$ = new Subject<string>();
 
     constructor(private authService: AuthService) { }
 
     startConnection(): Promise<void> {
+        if (this.hubConnection?.state === signalR.HubConnectionState.Connected) {
+            return Promise.resolve();
+        }
+
         const token = this.authService.getToken();
 
         this.hubConnection = new signalR.HubConnectionBuilder()
@@ -80,6 +91,18 @@ export class SignalRService {
         return this.hubConnection.invoke('EndGame', gameId, winnerId);
     }
 
+    playerReady(roomId: number) {
+        return this.hubConnection.invoke('PlayerReady', roomId);
+    }
+
+    playerNotReady(roomId: number) {
+        return this.hubConnection.invoke('PlayerNotReady', roomId);
+    }
+
+    sendChatMessage(roomId: number, message: string) {
+        return this.hubConnection.invoke('SendChatMessage', roomId, message);
+    }
+
     // ── Register handlers ───────────────────────────────────────────────────────
 
     private registerHandlers(): void {
@@ -97,5 +120,10 @@ export class SignalRService {
         this.hubConnection.on('HandUpdated', (hand: string[]) => this.handUpdated$.next(hand));
         this.hubConnection.on('GameOver', (data: any) => this.gameOver$.next(data));
         this.hubConnection.on('Error', (msg: string) => this.error$.next(msg));
+        this.hubConnection.on('PlayerReady', (data: any) => this.playerReady$.next(data));
+        this.hubConnection.on('PlayerNotReady', (data: any) => this.playerNotReady$.next(data));
+        this.hubConnection.on('ChatMessage', (data: any) => this.chatMessage$.next(data));
+        this.hubConnection.on('PlayerLeftGame', (data: any) => this.playerLeftGame$.next(data));
+        this.hubConnection.on('RoomsUpdated', () => this.roomsUpdated$.next());
     }
 }

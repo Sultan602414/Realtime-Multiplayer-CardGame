@@ -19,6 +19,10 @@ export interface GameState {
     winnerUsername?: string;
     isGameOver: boolean;
     yourHand?: string[];
+    scores?: { [userId: number]: number };
+    currentTrickCards?: string[];
+    lastTrickWinner?: string;
+    lastTrickResult?: string;
 }
 
 export interface PlayerState {
@@ -41,4 +45,8 @@ export interface CardPlayedEvent {
     cardPlayedByName: string;
     cardPlayed: string;
     players: PlayerState[];
+    scores?: { [userId: number]: number };
+    currentTrickCards?: string[];
+    lastTrickWinner?: string;
+    lastTrickResult?: string;
 }

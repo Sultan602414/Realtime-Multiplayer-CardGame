@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { GameService } from '../../services/game.service';
 import { Room } from '../../models/game.model';
+import { SignalRService } from '../../services/signalr.service';
+import { Subscription } from 'rxjs';
 
 @Component({
     selector: 'app-lobby',
@@ -142,10 +144,11 @@ import { Room } from '../../models/game.model';
     .empty-icon { font-size: 3rem; }
   `]
 })
-export class LobbyComponent implements OnInit {
+export class LobbyComponent implements OnInit, OnDestroy {
     rooms: Room[] = [];
     loading = false;
     searchQuery = '';
+    private sub?: Subscription;
 
     get filteredRooms(): Room[] {
         if (!this.searchQuery.trim()) return this.rooms;
@@ -156,9 +159,20 @@ export class LobbyComponent implements OnInit {
         );
     }
 
-    constructor(private gameService: GameService) { }
+    constructor(private gameService: GameService, private signalR: SignalRService) { }
 
-    ngOnInit(): void { this.loadRooms(); }
+    ngOnInit(): void { 
+      this.loadRooms(); 
+      this.signalR.startConnection().then(() => {
+        this.sub = this.signalR.roomsUpdated$.subscribe(() => {
+          this.loadRooms();
+        });
+      });
+    }
+
+    ngOnDestroy(): void {
+      if (this.sub) this.sub.unsubscribe();
+    }
 
     loadRooms(): void {
         this.loading = true;

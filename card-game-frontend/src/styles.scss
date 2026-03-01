@@ -1,3 +1,14 @@
+// Angular Material Theme
+@use '@angular/material' as mat;
+
+@include mat.theme((color: (primary: mat.$violet-palette,
+      tertiary: mat.$blue-palette,
+      theme-type: dark,
+    ),
+    typography: Poppins,
+    density: 0,
+  ));
+
 // Global Styles - Premium Dark Gaming Theme
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -17,17 +28,24 @@
   --text-muted: #64748b;
   --success: #10b981;
   --danger: #f87171;
-  --shadow-card: 0 4px 24px rgba(0,0,0,0.4);
-  --shadow-glow: 0 0 20px rgba(59,130,246,0.3);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
 }
 
 // ─── Reset & Base ──────────────────────────────────────────────────────────
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html, body {
+html,
+body {
   height: 100%;
   background: var(--bg-primary);
   color: var(--text-primary);
@@ -43,18 +61,37 @@ body::before {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse at top left, rgba(59,130,246,0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at bottom right, rgba(124,58,237,0.08) 0%, transparent 50%);
+    radial-gradient(ellipse at top left, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(124, 58, 237, 0.08) 0%, transparent 50%);
   pointer-events: none;
   z-index: 0;
 }
 
 // ─── Typography ────────────────────────────────────────────────────────────
-h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; line-height: 1.2; font-weight: 700; }
-h1 { font-size: 2.5rem; }
-h2 { font-size: 1.8rem; }
-h3 { font-size: 1.3rem; }
-p { color: var(--text-secondary); }
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 1.8rem;
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+p {
+  color: var(--text-secondary);
+}
 
 // ─── Buttons ───────────────────────────────────────────────────────────────
 .btn {
@@ -76,45 +113,68 @@ p { color: var(--text-secondary); }
 .btn-primary {
   background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
   color: white;
-  box-shadow: 0 0 16px rgba(59,130,246,0.3);
+  box-shadow: 0 0 16px rgba(59, 130, 246, 0.3);
+
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 24px rgba(59,130,246,0.45);
+    box-shadow: 0 4px 24px rgba(59, 130, 246, 0.45);
   }
-  &:active { transform: translateY(0); }
-  &:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
 }
 
 .btn-secondary {
-  background: rgba(59,130,246,0.1);
+  background: rgba(59, 130, 246, 0.1);
   color: var(--accent-blue);
-  border: 1px solid rgba(59,130,246,0.3);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+
   &:hover {
-    background: rgba(59,130,246,0.2);
+    background: rgba(59, 130, 246, 0.2);
     border-color: var(--accent-blue);
     transform: translateY(-1px);
   }
 }
 
 .btn-danger {
-  background: rgba(248,113,113,0.1);
+  background: rgba(248, 113, 113, 0.1);
   color: var(--danger);
-  border: 1px solid rgba(248,113,113,0.3);
-  &:hover { background: rgba(248,113,113,0.2); }
+  border: 1px solid rgba(248, 113, 113, 0.3);
+
+  &:hover {
+    background: rgba(248, 113, 113, 0.2);
+  }
 }
 
 .btn-gold {
   background: linear-gradient(135deg, #f59e0b, #d97706);
   color: #1a1a1a;
   font-weight: 700;
+
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 20px rgba(245,158,11,0.4);
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
   }
 }
 
-.btn-lg { padding: 0.85rem 2rem; font-size: 1rem; border-radius: 12px; }
-.btn-sm { padding: 0.4rem 1rem; font-size: 0.8rem; border-radius: 8px; }
+.btn-lg {
+  padding: 0.85rem 2rem;
+  font-size: 1rem;
+  border-radius: 12px;
+}
+
+.btn-sm {
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}
 
 // ─── Cards ─────────────────────────────────────────────────────────────────
 .card {
@@ -125,6 +185,7 @@ p { color: var(--text-secondary); }
   transition: all 0.25s ease;
   position: relative;
   overflow: hidden;
+
   &:hover {
     border-color: var(--border-hover);
     transform: translateY(-2px);
@@ -135,7 +196,7 @@ p { color: var(--text-secondary); }
 .card-glass {
   background: rgba(26, 33, 56, 0.7);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-lg);
 }
 
@@ -153,7 +214,7 @@ p { color: var(--text-secondary); }
 }
 
 .form-input {
-  background: rgba(255,255,255,0.05);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border);
   color: var(--text-primary);
   border-radius: 10px;
@@ -162,13 +223,32 @@ p { color: var(--text-secondary); }
   font-family: 'Inter', sans-serif;
   transition: all 0.2s;
   width: 100%;
+
   &:focus {
     outline: none;
     border-color: var(--accent-blue);
-    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
-    background: rgba(59,130,246,0.05);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    background: rgba(59, 130, 246, 0.05);
   }
-  &::placeholder { color: var(--text-muted); }
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+}
+
+select.form-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+select.form-input option {
+  background: #1a2138;
+  color: var(--text-primary);
+  padding: 0.5rem;
 }
 
 // ─── Badges / Tags ──────────────────────────────────────────────────────────
@@ -181,11 +261,31 @@ p { color: var(--text-secondary); }
   font-size: 0.75rem;
   font-weight: 600;
 }
-.badge-blue { background: rgba(59,130,246,0.15); color: var(--accent-blue); }
-.badge-green { background: rgba(16,185,129,0.15); color: var(--success); }
-.badge-gold { background: rgba(245,158,11,0.15); color: var(--accent-gold); }
-.badge-red { background: rgba(248,113,113,0.15); color: var(--danger); }
-.badge-purple { background: rgba(124,58,237,0.15); color: var(--accent-purple); }
+
+.badge-blue {
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--accent-blue);
+}
+
+.badge-green {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--success);
+}
+
+.badge-gold {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--accent-gold);
+}
+
+.badge-red {
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--danger);
+}
+
+.badge-purple {
+  background: rgba(124, 58, 237, 0.15);
+  color: var(--accent-purple);
+}
 
 // ─── Page Layout ────────────────────────────────────────────────────────────
 .page-container {
@@ -198,7 +298,10 @@ p { color: var(--text-secondary); }
 
 .page-header {
   margin-bottom: 2rem;
-  h1 { margin-bottom: 0.25rem; }
+
+  h1 {
+    margin-bottom: 0.25rem;
+  }
 }
 
 .page-section {
@@ -211,22 +314,37 @@ p { color: var(--text-secondary); }
   height: 8px;
   border-radius: 50%;
   display: inline-block;
-  &.online { background: var(--success); box-shadow: 0 0 6px var(--success); }
-  &.offline { background: var(--text-muted); }
-  &.busy { background: var(--accent-gold); box-shadow: 0 0 6px var(--accent-gold); }
+
+  &.online {
+    background: var(--success);
+    box-shadow: 0 0 6px var(--success);
+  }
+
+  &.offline {
+    background: var(--text-muted);
+  }
+
+  &.busy {
+    background: var(--accent-gold);
+    box-shadow: 0 0 6px var(--accent-gold);
+  }
 }
 
 // ─── Loading Spinner ──────────────────────────────────────────────────────
 .spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid rgba(59,130,246,0.2);
+  border: 3px solid rgba(59, 130, 246, 0.2);
   border-top-color: var(--accent-blue);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
 
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 // ─── Playing Card Component ─────────────────────────────────────────────────
 .playing-card {
@@ -239,26 +357,31 @@ p { color: var(--text-secondary); }
   justify-content: center;
   font-size: 1.1rem;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   cursor: pointer;
   transition: all 0.2s ease;
   position: relative;
   color: #1a1a1a;
-  border: 1px solid rgba(0,0,0,0.1);
+  border: 1px solid rgba(0, 0, 0, 0.1);
   user-select: none;
 
-  &.red { color: #dc2626; }
-  &.black { color: #111; }
+  &.red {
+    color: #dc2626;
+  }
+
+  &.black {
+    color: #111;
+  }
 
   &:hover {
     transform: translateY(-12px) scale(1.05);
-    box-shadow: 0 12px 28px rgba(0,0,0,0.4), 0 0 12px rgba(59,130,246,0.3);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 12px rgba(59, 130, 246, 0.3);
     z-index: 10;
   }
 
   &.selected {
     transform: translateY(-16px) scale(1.08);
-    box-shadow: 0 12px 28px rgba(0,0,0,0.4), 0 0 20px rgba(59,130,246,0.6);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 20px rgba(59, 130, 246, 0.6);
     border-color: var(--accent-blue);
     z-index: 11;
   }
@@ -280,9 +403,24 @@ p { color: var(--text-secondary); }
   align-items: center;
   gap: 0.5rem;
 }
-.alert-error { background: rgba(248,113,113,0.1); color: var(--danger); border: 1px solid rgba(248,113,113,0.25); }
-.alert-success { background: rgba(16,185,129,0.1); color: var(--success); border: 1px solid rgba(16,185,129,0.25); }
-.alert-info { background: rgba(59,130,246,0.1); color: var(--accent-blue); border: 1px solid rgba(59,130,246,0.25); }
+
+.alert-error {
+  background: rgba(248, 113, 113, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+}
+
+.alert-success {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.alert-info {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--accent-blue);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
 
 // ─── Divider ────────────────────────────────────────────────────────────────
 .divider {
@@ -292,26 +430,81 @@ p { color: var(--text-secondary); }
 }
 
 // ─── Scrollbar ─────────────────────────────────────────────────────────────
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg-primary); }
-::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.3); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-blue);
+}
 
 // ─── Utilities ──────────────────────────────────────────────────────────────
-.flex { display: flex; }
-.flex-col { flex-direction: column; }
-.items-center { align-items: center; }
-.justify-center { justify-content: center; }
-.justify-between { justify-content: space-between; }
-.gap-1 { gap: 0.5rem; }
-.gap-2 { gap: 1rem; }
-.gap-3 { gap: 1.5rem; }
-.text-center { text-align: center; }
-.w-full { width: 100%; }
-.mt-1 { margin-top: 0.5rem; }
-.mt-2 { margin-top: 1rem; }
-.mb-2 { margin-bottom: 1rem; }
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-1 {
+  gap: 0.5rem;
+}
+
+.gap-2 {
+  gap: 1rem;
+}
+
+.gap-3 {
+  gap: 1.5rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.mt-1 {
+  margin-top: 0.5rem;
+}
+
+.mt-2 {
+  margin-top: 1rem;
+}
+
+.mb-2 {
+  margin-bottom: 1rem;
+}
 
 // ─── Angular Material Overrides ─────────────────────────────────────────────
-.mat-mdc-button { color: var(--text-secondary) !important; }
-.mat-mdc-icon-button { color: var(--text-secondary) !important; }
+.mat-mdc-button {
+  color: var(--text-secondary) !important;
+}
+
+.mat-mdc-icon-button {
+  color: var(--text-secondary) !important;
+}

@@ -13,7 +13,7 @@ public class GameRoomRepository : IGameRoomRepository
     public async Task<List<GameRoom>> GetAllAvailableAsync() =>
         await _context.GameRooms
             .Include(r => r.Creator)
-            .Include(r => r.Players)
+            .Include(r => r.Players).ThenInclude(p => p.User)
             .Where(r => r.Status == RoomStatus.Waiting)
             .OrderByDescending(r => r.CreatedAt)
             .ToListAsync();

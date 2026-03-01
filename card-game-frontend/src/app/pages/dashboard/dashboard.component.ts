@@ -205,7 +205,7 @@ export class DashboardComponent implements OnInit {
 
   createRoom(): void {
     if (!this.newRoomName.trim()) { this.createError = 'Room name is required.'; return; }
-    this.gameService.createRoom(this.newRoomName.trim(), this.newMaxPlayers).subscribe({
+    this.gameService.createRoom(this.newRoomName.trim(), +this.newMaxPlayers).subscribe({
       next: (room) => {
         this.showCreateModal = false;
         this.router.navigate(['/room', room.id]);

@@ -108,6 +108,12 @@ public class GameRoomService : IGameRoomService
         CurrentPlayers = room.Players.Count,
         MaxPlayers = room.MaxPlayers,
         Status = room.Status.ToString(),
-        CreatedAt = room.CreatedAt
+        CreatedAt = room.CreatedAt,
+        Players = room.Players.Select(p => new RoomPlayerDto
+        {
+            UserId = p.UserId,
+            Username = p.User?.Username ?? "Unknown",
+            IsConnected = p.IsConnected
+        }).ToList()
     };
 }

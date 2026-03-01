@@ -15,6 +15,17 @@ export class AuthService {
         this.loadUserFromStorage();
     }
 
+    private isTokenExpired(): boolean {
+        const token = localStorage.getItem('token');
+        if (!token) return true;
+        try {
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            return (payload.exp * 1000) < Date.now();
+        } catch {
+            return true;
+        }
+    }
+
     register(data: RegisterRequest): Observable<AuthResponse> {
         return this.http.post<AuthResponse>(`${this.apiUrl}/register`, data).pipe(
             tap(res => this.storeAuth(res))
@@ -58,6 +69,12 @@ export class AuthService {
     }
 
     private loadUserFromStorage(): void {
+        if (this.isTokenExpired()) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            this.currentUser.set(null);
+            return;
+        }
         const stored = localStorage.getItem('user');
         if (stored) {
             this.currentUser.set(JSON.parse(stored));
